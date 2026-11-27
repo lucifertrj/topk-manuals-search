@@ -1,0 +1,205 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=block" rel="stylesheet">
+<style>
+:root{--paper:#eef0ed;--surface:#fff;--ink:#191b19;--muted:#666b64;--line:#dcdfd8;--iris:#4a37c8;--iris-soft:rgba(74,55,200,.1)}
+*{box-sizing:border-box;margin:0}
+html,body{width:1920px;height:1080px;overflow:hidden;background:var(--paper);color:var(--ink);font-family:"Space Grotesk",sans-serif;-webkit-font-smoothing:antialiased}
+.scene{position:absolute;inset:0;opacity:0}
+.serif{font-family:"Newsreader",Georgia,serif;font-weight:400;letter-spacing:-.01em}
+.abs{position:absolute}
+.page{position:absolute;background:#fff;border-radius:6px;box-shadow:0 30px 60px -20px rgba(25,27,25,.35),0 0 0 1px rgba(25,27,25,.06);overflow:hidden}
+.page img{width:100%;height:100%;object-fit:cover;display:block}
+/* app */
+.panel{position:absolute;right:0;top:0;bottom:0;width:720px;background:var(--surface);border-left:1px solid var(--line)}
+.chip{display:inline-block;padding:10px 18px;border-radius:10px;font-size:26px;color:var(--ink)}
+.chip.on{background:var(--iris-soft);color:var(--iris);font-weight:600}
+.input{position:absolute;left:36px;right:170px;bottom:44px;height:84px;border:1px solid var(--line);border-radius:16px;background:#f6f7f5;font-size:24px;padding:26px 20px;color:var(--ink);white-space:nowrap;overflow:hidden}
+.ask{position:absolute;right:36px;bottom:44px;width:116px;height:84px;border-radius:16px;background:#9a9f97;color:#fff;font-size:30px;font-weight:600;display:flex;align-items:center;justify-content:center}
+.caret{display:inline-block;width:2px;height:32px;background:var(--iris);vertical-align:-6px;margin-left:2px}
+.sugg{border:1px solid var(--line);background:#eef0ed;border-radius:16px;padding:20px 24px;font-size:24px;line-height:1.4;margin-bottom:14px}
+/* code */
+.code{position:absolute;background:#16181a;border-radius:22px;padding:34px 38px;font-family:"JetBrains Mono",monospace;font-size:24px;line-height:1.65;color:#d8dbd4;box-shadow:0 40px 80px -30px rgba(25,27,25,.5)}
+.code .ln{opacity:0;white-space:pre}
+.c{color:#7d8579}.k{color:#b4a9ff}.s{color:#9fd8a8}.f{color:#ffd27a}
+.badge{position:absolute;display:flex;align-items:center;gap:14px;padding:16px 26px;border-radius:999px;background:var(--iris);color:#fff;font-weight:600;font-size:30px;box-shadow:0 20px 40px -14px rgba(74,55,200,.6)}
+.badge .dot{width:12px;height:12px;border-radius:50%;background:#fff}
+.card{position:absolute;background:#fff;border:1px solid var(--line);border-radius:22px;display:flex;gap:30px;padding:28px 30px;box-shadow:0 20px 40px -24px rgba(25,27,25,.25)}
+.tag{display:inline-block;border:1px solid var(--line);border-radius:8px;padding:4px 12px;font-size:20px;color:var(--muted);margin-right:8px}
+.tag.iris{border-color:rgba(74,55,200,.35);color:var(--iris);background:var(--iris-soft)}
+.stat .n{font-family:"Newsreader",serif;font-size:150px;line-height:1;color:var(--ink);letter-spacing:-.02em}
+.stat .l{font-size:30px;color:var(--muted);margin-top:14px}
+</style></head><body>
+
+<!-- S1 hook -->
+<div class="scene" id="s1">
+  <div class="page" id="p1a" style="width:520px;height:735px;left:1080px;top:170px"><img src="pages/olx-01.jpg"></div>
+  <div class="page" id="p1b" style="width:520px;height:735px;left:1180px;top:170px"><img src="pages/ulipo-07.jpg"></div>
+  <div class="page" id="p1c" style="width:520px;height:735px;left:1280px;top:170px"><img src="pages/olx-11.jpg"></div>
+  <div class="page" id="p1d" style="width:735px;height:520px;left:1060px;top:300px"><img src="pages/ulipo-10.jpg" style="filter:blur(0px)"></div>
+  <div class="abs serif" id="h1" style="left:140px;top:330px;width:880px;font-size:84px;line-height:1.08">Somewhere in this scan is the <em style="color:var(--iris)">charger&nbsp;schematic.</em></div>
+  <div class="abs" id="h1s" style="left:144px;top:610px;font-size:28px;color:var(--muted)">USB-uLiPo user's manual · 15 scanned pages</div>
+</div>
+
+<!-- S2 app -->
+<div class="scene" id="s2">
+  <svg class="abs" id="tree" style="left:0;top:0" width="1200" height="1080"></svg>
+  <div class="abs serif" id="h2" style="left:150px;top:380px;width:900px;font-size:92px;line-height:1.08">Search manuals by meaning, text, and visuals.</div>
+  <div class="panel" id="panel">
+    <div class="abs serif" style="left:44px;top:250px;font-size:46px">What do you want to know?</div>
+    <div class="abs" style="left:44px;right:44px;top:340px">
+      <div class="sugg">Which UEXT pin carries the SDA signal?</div>
+      <div class="sugg">How can I tell when the battery has finished charging?</div>
+      <div class="sugg">What does the 3.3V/5V jumper select on the development board?</div>
+    </div>
+    <div class="abs" style="left:36px;right:36px;bottom:150px;height:1px;background:var(--line)"></div>
+    <div class="abs" style="left:36px;bottom:166px;display:flex;align-items:center;gap:10px">
+      <span style="font-size:24px;color:var(--muted);margin-right:8px">Search in</span>
+      <span class="chip" id="cTV">Text + visuals</span><span class="chip" id="cV">Visuals</span><span class="chip">Text</span>
+    </div>
+    <div class="input" id="inp"></div>
+    <div class="ask" id="ask">Ask</div>
+    <div class="abs" id="cursor" style="width:40px;height:40px;pointer-events:none">
+      <svg width="40" height="40" viewBox="0 0 24 24"><path d="M4 2l16 9-7 2-3 7z" fill="#191b19" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/></svg>
+    </div>
+  </div>
+</div>
+
+<!-- S3 TopK -->
+<div class="scene" id="s3">
+  <div class="abs serif" id="h3" style="left:120px;top:96px;font-size:80px;line-height:1.05">Every page, embedded by <span style="color:var(--iris)">TopK.</span></div>
+  <div class="abs" id="h3s" style="left:124px;top:210px;font-size:30px;color:var(--muted)">Passages and rendered page images, both in one semantic index.</div>
+  <div class="abs" id="hero" style="left:100px;top:300px;width:900px;height:507px;border-radius:24px;overflow:hidden;background:#fff;box-shadow:0 30px 60px -30px rgba(25,27,25,.35)"><img src="hero.webp" style="width:100%;height:100%;object-fit:cover"></div>
+  <div class="code" id="code" style="left:1050px;top:300px;width:780px">
+    <div class="ln"><span class="c"># OCR'd passages: meaning + BM25</span></div>
+    <div class="ln"><span class="s">"text"</span>: text().index(<span class="f">semantic_index</span>())</div>
+    <div class="ln"><span class="c"># every page, as pixels</span></div>
+    <div class="ln"><span class="s">"page_image"</span>: <span class="k">image</span>().index(<span class="f">semantic_index</span>())</div>
+    <div class="ln">&nbsp;</div>
+    <div class="ln">select(score=fn.<span class="f">semantic_similarity</span>(</div>
+    <div class="ln">    <span class="s">"page_image"</span>, query))</div>
+  </div>
+  <div class="badge" id="badge" style="left:1050px;top:760px"><span class="dot"></span>topk-embed-v1 model family</div>
+  <div class="abs" id="h3f" style="left:124px;top:860px;font-size:26px;color:var(--muted);display:flex;gap:14px">
+    <span class="tag iris" style="font-size:24px">semantic</span><span class="tag iris" style="font-size:24px">keyword</span><span class="tag iris" style="font-size:24px">visual</span>
+    <span style="align-self:center">→ fused with reciprocal rank fusion</span>
+  </div>
+</div>
+
+<!-- S4 result -->
+<div class="scene" id="s4">
+  <div class="abs" style="left:120px;top:90px"><div style="font-size:32px;font-weight:600">Matching pages</div><div style="font-size:24px;color:var(--muted);margin-top:6px">“Page with the battery charger schematic” · Visuals</div></div>
+  <div class="card" id="rc" style="left:120px;top:210px;width:1100px">
+    <div style="width:190px;flex:none;text-align:center"><div style="width:190px;height:134px;border:1px solid var(--line);overflow:hidden"><img src="pages/ulipo-10.jpg" style="width:100%"></div><div style="font-size:22px;color:var(--muted);margin-top:8px">p. 10</div></div>
+    <div><div style="font-size:32px;font-weight:600">USB-uLiPo user's manual</div><div style="font-size:24px;color:var(--muted);margin:6px 0 16px">Visual match · USB-C Connector, LiPo Charger</div><span class="tag iris">Figure</span><span class="tag">Schematic</span></div>
+  </div>
+  <div class="card" id="rc2" style="left:120px;top:460px;width:1100px;opacity:.55">
+    <div style="width:190px;flex:none;text-align:center"><div style="width:190px;height:134px;border:1px solid var(--line);overflow:hidden"><img src="pages/ulipo-07.jpg" style="width:100%"></div><div style="font-size:22px;color:var(--muted);margin-top:8px">p. 7</div></div>
+    <div><div style="font-size:32px;font-weight:600">USB-uLiPo user's manual</div><div style="font-size:24px;color:var(--muted);margin:6px 0 16px">Text match · 2.4 Modes of operation</div><span class="tag">Specs</span></div>
+  </div>
+  <div class="abs" id="shade" style="inset:0;background:rgba(25,27,25,.45);opacity:0"></div>
+  <div class="abs" id="modal" style="left:160px;top:60px;width:1600px;height:960px;background:#fff;border-radius:28px;overflow:hidden;opacity:0;box-shadow:0 60px 120px -40px rgba(0,0,0,.6)">
+    <div class="abs" style="left:0;right:0;top:0;height:90px;border-bottom:1px solid var(--line);display:flex;align-items:center;padding:0 40px;font-size:30px;z-index:2;background:#fff">USB-uLiPo user's manual, page 10<span style="margin-left:auto;color:var(--iris);font-size:26px">Open PDF</span><span style="margin-left:30px;color:var(--muted);font-size:26px">Close</span></div>
+    <div class="abs" id="viewport" style="left:0;right:0;top:90px;bottom:0;overflow:hidden;background:#f6f7f5">
+      <div class="abs" id="pg" style="left:0;top:0;width:1287px;height:910px;transform-origin:0 0">
+        <img src="pages/ulipo-10.jpg" style="width:1287px;height:910px;display:block">
+        <div class="abs" id="hl" style="left:490px;top:160px;width:702px;height:592px;border:4px solid var(--iris);background:rgba(74,55,200,.08);border-radius:6px;opacity:0"></div>
+      </div>
+    </div>
+  </div>
+  <div class="abs" id="cap" style="left:50%;bottom:44px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:22px 38px;border-radius:999px;font-size:38px;white-space:nowrap;opacity:0">Matched on the picture, not the OCR.</div>
+</div>
+
+<!-- S5 stats -->
+<div class="scene" id="s5">
+  <div class="abs" id="st" style="left:0;right:0;top:300px;display:flex;justify-content:center;gap:150px;text-align:center">
+    <div class="stat" id="st1"><div class="n">20/20</div><div class="l">right page in top 5</div></div>
+    <div class="stat" id="st2"><div class="n">1.000</div><div class="l">Recall@5</div></div>
+    <div class="stat" id="st3"><div class="n">303<span style="font-size:70px"> ms</span></div><div class="l">mean retrieval</div></div>
+  </div>
+  <div class="abs" id="stf" style="left:0;right:0;top:640px;text-align:center;font-size:26px;color:var(--muted)">TopK page-image search · 20 hand-labeled questions from the repo benchmark</div>
+</div>
+
+<!-- S6 outro -->
+<div class="scene" id="s6">
+  <div class="abs" style="left:0;right:0;top:330px;text-align:center">
+    <div class="serif" id="o1" style="font-size:118px;line-height:1">Topk Manuals Search</div>
+    <div id="o2" style="margin-top:34px;font-size:36px;color:var(--muted)">Powered by <b style="color:var(--iris)">TopK</b> · topk-embed-v1</div>
+    <div id="o3" style="margin-top:60px;display:inline-block;font-family:'JetBrains Mono',monospace;font-size:28px;padding:16px 30px;border:1px solid var(--line);border-radius:14px;background:#fff">github.com/lucifertrj/topk-manuals-search</div>
+  </div>
+</div>
+
+<script>
+const $=id=>document.getElementById(id);
+const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const p=(t,a,b)=>cl((t-a)/(b-a));
+const eo=x=>1-Math.pow(1-x,3);
+const eio=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
+const eb=x=>{const c1=1.4,c3=c1+1;return 1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2)};
+// scene windows [in,out]
+const S={s1:[0,3.02],s2:[3.02,6.52],s3:[6.52,11.52],s4:[11.52,16.52],s5:[16.52,18.52],s6:[18.52,20.1]};
+function sceneAlpha(t,[a,b]){ if(t<a||t>=b) return 0; const fi=a===0?1:eo(p(t,a,a+.28)); const fo=b>20?1:1-p(t,b-.22,b); return Math.min(fi,fo);}
+function rise(el,t,a,dur=.6,dy=40){const k=eo(p(t,a,a+dur));el.style.opacity=k;el.style.transform=`translateY(${(1-k)*dy}px)`;}
+
+// tree dots (deterministic)
+(function(){let s=7;const r=()=>(s=(s*16807)%2147483647)/2147483647;const svg=$('tree');let pts=[];for(let i=0;i<46;i++){pts.push([560+r()*560,60+r()*960]);}
+ let h='';pts.forEach((q,i)=>{if(i>0){const o=pts[Math.floor(r()*i)];h+=`<line x1="${o[0]}" y1="${o[1]}" x2="${q[0]}" y2="${q[1]}" stroke="#d4d7cf" stroke-width="1"/>`}});
+ pts.forEach((q,i)=>h+=`<rect class="td" data-i="${i}" x="${q[0]-3}" y="${q[1]-3}" width="6" height="6" fill="#4a37c8"/>`);svg.innerHTML=h;})();
+const QUERY="Page with the battery charger schematic";
+
+window.render=function(t){
+  for(const k in S){ $(k).style.opacity=sceneAlpha(t,S[k]); $(k).style.display=sceneAlpha(t,S[k])>0?'block':'none'; }
+  // S1
+  if(t<3.1){
+    const fan=[['p1a',-9,-120,0.0],['p1b',-3,-40,0.15],['p1c',4,40,0.3],['p1d',-1,0,0.55]];
+    fan.forEach(([id,rot,dx,d])=>{const k=eb(p(t,d,d+.7));const el=$(id);el.style.opacity=cl(p(t,d,d+.25));
+      el.style.transform=`translate(${dx*k + (1-k)*500}px,${(1-k)*80 - t*6}px) rotate(${rot*k + (1-k)*14}deg) scale(${.92+.08*k + t*.01})`;});
+    rise($('h1'),t,.25,.7,30); rise($('h1s'),t,.7,.6,20);
+  }
+  // S2
+  if(t>=3&&t<6.6){
+    const l=t-3.02; rise($('h2'),t,3.1,.7,30);
+    document.querySelectorAll('.td').forEach(e=>{const i=+e.dataset.i;e.style.opacity=cl(p(l,i*.012,i*.012+.3))});
+    $('panel').style.transform=`translateX(${(1-eo(p(l,0,.6)))*120}px)`;
+    const vis=l>.62; $('cTV').className='chip'+(vis?'':' on'); $('cV').className='chip'+(vis?' on':'');
+    const n=Math.floor(cl((l-.75)/1.75)*QUERY.length);
+    $('inp').innerHTML=(n?QUERY.slice(0,n):'<span style="color:#9a9f97">Describe a page, figure, or spec…</span>')+(l>.7&&l<2.7&&Math.floor(l*3)%2===0||n<QUERY.length&&n>0?'<span class="caret"></span>':'');
+    const pressed=l>2.75; $('ask').style.background=n>=QUERY.length?'var(--iris)':'#9a9f97'; $('ask').style.transform=`scale(${pressed&&l<2.95?.93:1})`;
+    // cursor path: start → Visuals chip (~0.55) → Ask (~2.7)
+    const cv=[432,880], ak=[618,986], st=[520,640];
+    let c; if(l<.55){const k=eio(p(l,.05,.55));c=[st[0]+(cv[0]-st[0])*k,st[1]+(cv[1]-st[1])*k];}
+    else if(l<2.2)c=cv; else {const k=eio(p(l,2.2,2.7));c=[cv[0]+(ak[0]-cv[0])*k,cv[1]+(ak[1]-cv[1])*k];}
+    const cc=$('cursor');cc.style.left=c[0]+'px';cc.style.top=c[1]+'px';
+    const press=(l>.58&&l<.7)||(l>2.75&&l<2.88);cc.style.transform=`scale(${press?.85:1})`;
+  }
+  // S3
+  if(t>=6.4&&t<11.6){
+    rise($('h3'),t,6.6,.7,30); rise($('h3s'),t,6.85,.6,20);
+    const hk=eo(p(t,6.8,7.5)); $('hero').style.opacity=hk; $('hero').style.transform=`translateY(${(1-hk)*40}px) scale(${.97+.03*hk + (t-6.8)*.004})`;
+    const ck=eo(p(t,7.2,7.8)); $('code').style.opacity=ck; $('code').style.transform=`translateX(${(1-ck)*60}px)`;
+    document.querySelectorAll('#code .ln').forEach((e,i)=>{const k=eo(p(t,7.5+i*.28,7.5+i*.28+.35));e.style.opacity=k;e.style.transform=`translateX(${(1-k)*16}px)`;});
+    const bk=eb(p(t,9.3,9.9)); $('badge').style.opacity=cl(p(t,9.3,9.5)); $('badge').style.transform=`scale(${.6+.4*bk})`;
+    $('badge').style.boxShadow=`0 20px 40px -14px rgba(74,55,200,.6),0 0 0 ${6+6*Math.sin((t-9.3)*4)**2}px rgba(74,55,200,${t>9.9?.15:0})`;
+    rise($('h3f'),t,9.7,.6,20);
+  }
+  // S4
+  if(t>=11.4&&t<16.6){
+    rise($('rc'),t,11.6,.55,50); const r2=eo(p(t,11.8,12.35)); $('rc2').style.opacity=.55*r2; $('rc2').style.transform=`translateY(${(1-r2)*50}px)`;
+    $('rc').style.boxShadow=t>12.0?`0 0 0 3px rgba(74,55,200,${.6*p(t,12,12.2)}),0 20px 40px -24px rgba(25,27,25,.25)`:'';
+    const mk=eo(p(t,12.5,13.0)); $('shade').style.opacity=mk; $('modal').style.opacity=mk; $('modal').style.transform=`translateY(${(1-mk)*60}px) scale(${.96+.04*mk})`;
+    // zoom into LiPo charger
+    const vw=1600, vh=870; const base=Math.min(vw/1287,vh/910)*.98;
+    const z=eio(p(t,13.4,14.6)); const s=base*(1+.35*z);
+    const cx=1287/2+(880-1287/2)*z, cy=910/2+(456-910/2)*z;
+    $('pg').style.transform=`translate(${vw/2-cx*s}px,${vh/2-cy*s}px) scale(${s})`;
+    $('hl').style.opacity=eo(p(t,14.4,14.8));
+    const ck=eo(p(t,14.5,14.9)); $('cap').style.opacity=ck; $('cap').style.transform=`translateX(-50%) translateY(${(1-ck)*20}px)`;
+  }
+  // S5
+  if(t>=16.4&&t<18.6){ ['st1','st2','st3'].forEach((id,i)=>rise($(id),t,16.6+i*.15,.55,40)); rise($('stf'),t,17.0,.5,15); }
+  // S6
+  if(t>=18.4){ rise($('o1'),t,18.6,.6,30); rise($('o2'),t,18.8,.5,20); rise($('o3'),t,18.95,.5,20); }
+};
+window.render(0);
+</script></body></html>

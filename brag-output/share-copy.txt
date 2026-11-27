@@ -1,0 +1,2 @@
+Ctrl+F can't read a schematic. Topk Manuals Search indexes every scanned manual page twice with TopK, once as OCR'd passages and once as pixels using the topk-embed-v1 models, so "battery charger schematic" takes you straight to the drawing. Page-image search found the right page in the top 5 on 20 of 20 benchmark questions, averaging 303 ms.
+github.com/lucifertrj/topk-manuals-search
